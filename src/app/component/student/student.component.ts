@@ -19,6 +19,9 @@ export class StudentComponent {
   type:string;
   statusValue:any;
   isEditStudent:boolean=false;
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
   dtDynamicVerticalScrollExample:any;
 
   constructor(
@@ -49,7 +52,10 @@ SaveStudent():void{
           this.studentService.createStudent(this.studentObj,this.type)
           .subscribe({
             next:(result):void=>{
-              this.GetAllStudents();  
+              this.GetAllStudents();
+              this.showForm = false;
+              this.isEditStudent = false;
+              this.studentObj = {};
             }
           });
           swal("Sucessfull!", "Student has been Adedd!", "success");
@@ -62,7 +68,10 @@ SaveStudent():void{
       this.studentService.createStudent(this.studentObj,this.type)
           .subscribe({
             next:(result):void=>{
-              this.GetAllStudents();  
+              this.GetAllStudents();
+              this.showForm = false;
+              this.isEditStudent = false;
+              this.studentObj = {};
             }
           });
       swal("Sucessfull!", "Student has been updated!", "success");
@@ -78,6 +87,7 @@ GetStudentById(ID:any){
   this.studentObj = allData.data.dataList[0];
 
   this.isEditStudent = true;
+  this.showForm = true;
   this.statusValue=allData.data.dataList[0].status.name;
   this.studentObj.status = allData.data.dataList[0].status.id;
   
@@ -122,4 +132,21 @@ onChangeStatus(E:any){
   
 }
 
+openCreate(): void {
+  this.isEditStudent = false;
+  this.studentObj = {};
+  this.statusValue = undefined;
+  this.showForm = true;
 }
+
+closeForm(): void {
+  this.showForm = false;
+}
+
+clearFilters(): void {
+  this.searchText = '';
+  this.statusFilter = '';
+}
+
+}
+

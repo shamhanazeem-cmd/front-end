@@ -1,16 +1,32 @@
-<main class="mt-5 pt-3">
+<main class="module-page">
     <div class="container-fluid">
 
         <!-- Page Title -->
-        <div class="row">
-            <div class="col-md-12 fw-bold fs-3">
-                Appointment Details
+        <div class="module-toolbar">
+            <div>
+                <h1>Appointment Details</h1>
+                <p class="module-count">{{ (appointments | recordFilter:searchText:statusFilter).length }} records</p>
             </div>
+            <button type="button" class="btn-plus" (click)="openCreate()" title="Add appointment">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+        </div>
+        <div class="filter-bar">
+            <label class="filter-search">
+                <i class="bi bi-search"></i>
+                <input type="search" [(ngModel)]="searchText" placeholder="Search appointment" />
+            </label>
+            <select class="filter-select" [(ngModel)]="statusFilter">
+                <option value="">All statuses</option>
+                <option *ngFor="let status of allStatuses" [value]="status.name">{{ status.name }}</option>
+            </select>
+            <button type="button" class="btn-filter-clear" (click)="clearFilters()">Clear</button>
         </div>
 
         <!-- Appointment Form -->
-        <div class="row">
-            <div class="col-lg-12 mb-3">
+        <div class="form-modal-host" [class.open]="showForm" (click)="closeForm()">
+            <div class="form-modal-panel" (click)="$event.stopPropagation()">
+                <button type="button" class="form-modal-close" (click)="closeForm()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
                 <div class="card text-dark mb-3 h-100">
                     <div class="card-header text-white fw-bold" style="background-color: #0085ff;">
                         <i class="bi bi-person-lines-fill me-2"></i> Appointment Form
@@ -176,7 +192,7 @@
                                     </button>
 
                                     <button type="button" class="btn btn-secondary" *ngIf="isEdit"
-                                        (click)="resetForm()">
+                                        (click)="closeForm()">
                                         Cancel
                                     </button>
                                 </div>
@@ -238,7 +254,7 @@
                             </thead>
 
                             <tbody>
-                                <tr *ngFor="let a of appointments.slice().reverse()">
+                                <tr *ngFor="let a of (appointments.slice().reverse() | recordFilter:searchText:statusFilter)">
                                     <!--<td>{{ a | json }}</td>-->
                                     <td>{{ a.id }}</td>
                                     <td>{{ a.appointmentDate }}</td>

@@ -31,6 +31,8 @@ import { PaymentComponent } from './component/payment/payment.component';
 import { InvoiceComponent } from './component/invoice/invoice.component';
 import { RfqComponent } from './component/rfq/rfq.component';
 import { ReportAppointmentComponent } from './component/reports/report-appointment/report-appointment/report-appointment.component';
+import { ReportPatientComponent } from './component/reports/report-patient/report-patient.component';
+import { RecordFilterPipe } from './shared/record-filter.pipe';
 
 
 @NgModule({
@@ -56,7 +58,9 @@ import { ReportAppointmentComponent } from './component/reports/report-appointme
     PaymentComponent,
     InvoiceComponent,
     RfqComponent,
-    ReportAppointmentComponent
+    ReportAppointmentComponent,
+    ReportPatientComponent,
+    RecordFilterPipe
   ],
   imports: [
     BrowserModule,

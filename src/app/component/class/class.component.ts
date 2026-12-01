@@ -22,6 +22,9 @@ export class ClassComponent {
   courseId:string;
   studentValue:any;
   isEditClass:Boolean = false;
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
   classes: Array<any> = [];
   allCourse: Array<any> = [];
 
@@ -75,7 +78,9 @@ SaveClass():void{
         this.classService.createClass(this.classObj,this.type)
         .subscribe({
           next:(result):void=>{
-            this.GetAllStudents();  
+            this.GetAllStudents();
+            this.showForm = false;
+            this.isEditClass = false;
           }
         });
         swal("Sucessfull!", "Class has been Adedd!", "success");
@@ -88,7 +93,9 @@ SaveClass():void{
     this.classService.createClass(this.classObj,this.type)
         .subscribe({
           next:(result):void=>{
-            this.GetAllStudents();  
+            this.GetAllStudents();
+            this.showForm = false;
+            this.isEditClass = false;
           }
         });
     swal("Sucessfull!", "Class has been updated!", "success");
@@ -105,6 +112,7 @@ GetClassById(studentID:any){
       this.classService.GetClassById(this.classId).subscribe(allData=>{ 
       this.classObj = allData.data.dataList[0];
       this.isEditClass = true;
+      this.showForm = true;
       this.studentValue = allData.data.dataList[0].studentId.studentName;
       this.classObj.studentName = allData.data.dataList[0].studentId.studentName;
   
@@ -141,6 +149,23 @@ DeleteById(studentID:any){
     });
     
   })
+}
+
+openCreate(): void {
+  this.isEditClass = false;
+  this.classObj = {};
+  this.studentValue = undefined;
+  this.courseValue = undefined;
+  this.showForm = true;
+}
+
+closeForm(): void {
+  this.showForm = false;
+}
+
+clearFilters(): void {
+  this.searchText = '';
+  this.statusFilter = '';
 }
 
 onChangeCourseName(ID:any){

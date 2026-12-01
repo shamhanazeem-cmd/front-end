@@ -1,9 +1,17 @@
-<main class="mt-5 pt-3">
+<main class="module-page">
   <div class="container-fluid">
-    <div class="row">
-      <div class="col-md-12 fw-bold fs-3">
-        Patients Report By Year
+    <div class="module-toolbar">
+      <div>
+        <h1>Patients Report By Year</h1>
+        <p class="module-count">{{ (patientData | recordFilter:searchText:statusFilter).length }} records</p>
       </div>
+    </div>
+    <div class="filter-bar">
+      <label class="filter-search">
+        <i class="bi bi-search"></i>
+        <input type="search" [(ngModel)]="searchText" placeholder="Search year" />
+      </label>
+      <button type="button" class="btn-filter-clear" (click)="clearFilters()">Clear</button>
     </div>
 
     <!-- Chart Section -->
@@ -33,7 +41,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let data of patientData">
+                  <tr *ngFor="let data of patientData | recordFilter:searchText:statusFilter">
                     <td>{{ data.patientYear }}</td>
                     <td>{{ data.totalPatients }}</td>
                   </tr>

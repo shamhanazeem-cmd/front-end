@@ -154,7 +154,7 @@ export class MedicationComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadMedications();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -164,7 +164,7 @@ export class MedicationComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadMedications();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -192,6 +192,7 @@ export class MedicationComponent implements OnInit {
         });
 
         this.isEdit = true;
+        this.showForm = true;
         this.editingMedicationId = this.medication.id;
       },
       error: (error) => console.error('Error loading medication:', error)
@@ -207,6 +208,25 @@ export class MedicationComponent implements OnInit {
         error: (error) => console.error('Error deleting medication:', error)
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

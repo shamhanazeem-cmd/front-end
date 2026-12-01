@@ -1,16 +1,32 @@
-<main class="mt-5 pt-3">
+<main class="module-page">
     <div class="container-fluid">
 
         <!-- Title -->
-        <div class="row">
-            <div class="col-md-12 fw-bold fs-3">
-                Payment Details
+        <div class="module-toolbar">
+            <div>
+                <h1>Payment Details</h1>
+                <p class="module-count">{{ (payments | recordFilter:searchText:statusFilter).length }} records</p>
             </div>
+            <button type="button" class="btn-plus" (click)="openCreate()" title="Add payment">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+        </div>
+        <div class="filter-bar">
+            <label class="filter-search">
+                <i class="bi bi-search"></i>
+                <input type="search" [(ngModel)]="searchText" placeholder="Search payment" />
+            </label>
+            <select class="filter-select" [(ngModel)]="statusFilter">
+                <option value="">All statuses</option>
+                <option *ngFor="let status of allStatuses" [value]="status.name">{{ status.name }}</option>
+            </select>
+            <button type="button" class="btn-filter-clear" (click)="clearFilters()">Clear</button>
         </div>
 
         <!-- Payment Form -->
-        <div class="row">
-            <div class="col-lg-12 mb-3">
+        <div class="form-modal-host" [class.open]="showForm" (click)="closeForm()">
+            <div class="form-modal-panel" (click)="$event.stopPropagation()">
+                <button type="button" class="form-modal-close" (click)="closeForm()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
                 <div class="card text-dark mb-3 h-100">
                     <div class="card-header bg-info fw-bold">
                         Payment Form
@@ -175,7 +191,7 @@
                                 <button type="submit" class="btn btn-primary me-2" [disabled]="paymentForm.invalid">
                                     {{ isEditPayment ? 'Update' : 'Submit' }}
                                 </button>
-                                <button type="button" class="btn btn-secondary" (click)="resetForm()"
+                                <button type="button" class="btn btn-secondary" (click)="closeForm()"
                                     *ngIf="isEditPayment">
                                     Cancel
                                 </button>
@@ -222,7 +238,7 @@
                             </thead>
 
                             <tbody>
-                                <tr *ngFor="let p of payments">
+                                <tr *ngFor="let p of payments | recordFilter:searchText:statusFilter">
 
                                     <td>{{ p.id }}</td>
                                     <td>{{ p.paymentSerialID }}</td>

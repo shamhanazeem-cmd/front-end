@@ -164,7 +164,7 @@ export class PatientComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadPatients();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -174,7 +174,7 @@ export class PatientComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadPatients();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -202,6 +202,7 @@ export class PatientComponent implements OnInit {
           modifyDate:patient.modifyDate
         });
         this.isEditPatient = true;
+        this.showForm = true;
         this.editingPatientId = id;
       },
       error: (error) => {
@@ -222,6 +223,25 @@ export class PatientComponent implements OnInit {
         }
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

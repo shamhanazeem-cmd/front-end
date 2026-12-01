@@ -3,3 +3,379 @@
 /* Importing Bootstrap SCSS file. */
 // @import 'bootstrap/scss/bootstrap';
 @import url('../node_modules/bootstrap/dist/css/bootstrap.css');
+
+body {
+  font-size: 13px;
+  color: #243447;
+}
+
+.module-page {
+  padding: 72px 12px 12px;
+  font-size: 13px;
+  height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+main.module-page > .container-fluid,
+.container-fluid.module-page {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+main.module-page > .container-fluid > .row:last-child,
+.container-fluid.module-page > .row:last-child {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+main.module-page > .container-fluid > .row:last-child > [class*="col-"],
+.container-fluid.module-page > .row:last-child > [class*="col-"] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+main.module-page > .container-fluid > .row:last-child > [class*="col-"] > .card,
+.container-fluid.module-page > .row:last-child > [class*="col-"] > .card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  margin-bottom: 0;
+}
+
+main.module-page > .container-fluid > .row:last-child .card-body,
+.container-fluid.module-page > .row:last-child .card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+body:has(.module-page) {
+  overflow: hidden;
+}
+
+.module-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.module-toolbar h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #16324f;
+}
+
+.module-count {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #6b7c90;
+}
+
+.btn-plus {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: #0d6efd;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(13, 110, 253, 0.25);
+}
+
+.btn-plus:hover {
+  background: #0b5ed7;
+  color: #fff;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 220px;
+  flex: 1 1 240px;
+  max-width: 360px;
+  background: #fff;
+  border: 1px solid #c5d4e4;
+  border-radius: 6px;
+  padding: 0 8px;
+  color: #6b7c90;
+}
+
+.filter-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 12.5px;
+  padding: 6px 0;
+  color: #243447;
+  background: transparent;
+}
+
+.filter-select,
+.btn-filter-clear {
+  height: 32px;
+  font-size: 12.5px;
+  border-radius: 6px;
+}
+
+.filter-select {
+  border: 1px solid #c5d4e4;
+  background: #fff;
+  color: #243447;
+  padding: 0 8px;
+  min-width: 140px;
+}
+
+.btn-filter-clear {
+  border: 1px solid #c5d4e4;
+  background: #fff;
+  color: #3d5166;
+  padding: 0 10px;
+}
+
+.form-modal-host {
+  display: none;
+}
+
+.form-modal-host.open {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  background: rgba(15, 23, 42, 0.48);
+  overflow: hidden;
+  padding: 76px 16px 28px;
+}
+
+.form-modal-panel {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.form-modal-panel > .card {
+  margin-bottom: 0;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+}
+
+.form-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-modal-panel .card-header {
+  font-size: 13px;
+  padding-right: 40px;
+}
+
+.form-modal-panel .card-body {
+  max-height: calc(100vh - 170px);
+  overflow: auto;
+}
+
+.module-page .form-label,
+.module-page .form-control,
+.module-page .form-select,
+.module-page .btn,
+.module-page .ng-select,
+.form-modal-panel .form-label,
+.form-modal-panel .form-control,
+.form-modal-panel .form-select {
+  font-size: 12.5px;
+}
+
+.module-page .form-control,
+.module-page .form-select,
+.form-modal-panel .form-control,
+.form-modal-panel .form-select {
+  padding: 0.3rem 0.55rem;
+}
+
+.module-page .ng-select .ng-select-container {
+  min-height: 31px;
+  font-size: 12.5px;
+}
+
+.module-page .row > [class*="col-"] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.module-page .row > [class*="col-"] > .card {
+  border: 1px solid #d5e1ec;
+  border-radius: 8px;
+  box-shadow: none;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.module-page .row > [class*="col-"] > .card > .card-header {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+
+.module-page .row > [class*="col-"] > .card > .card-body {
+  padding: 8px 10px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.module-page table.table {
+  width: 100%;
+  max-width: 100%;
+  font-size: 12px;
+  margin-bottom: 0;
+  border-color: #c5d4e4;
+}
+
+.module-page table.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #1b3c53 !important;
+  color: #fff !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: normal;
+  border-color: #1b3c53 !important;
+  padding: 7px 8px;
+}
+
+.module-page table.table td {
+  padding: 6px 8px;
+  vertical-align: middle;
+  color: #243447;
+  border-color: #d5e1ec;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.module-page table.table th:last-child,
+.module-page table.table td:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.module-page .table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: #f4f8fb;
+  color: #243447;
+}
+
+.module-page .table-striped > tbody > tr:nth-of-type(even) > * {
+  background-color: #fff;
+}
+
+.module-page table.table tbody tr:hover > * {
+  background-color: #e7f1fb !important;
+}
+
+.module-page td .btn {
+  padding: 2px 7px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.module-page .pagination {
+  font-size: 12px;
+}
+
+.module-page .page-link {
+  padding: 4px 8px;
+}
+
+.module-page .grid-empty {
+  text-align: center;
+  color: #6b7c90;
+  font-size: 12px;
+  padding: 16px 8px;
+}
+
+.medic-dashboard-white h3 {
+  font-size: 1.2rem;
+}
+
+.medic-table {
+  font-size: 12.5px;
+}
+
+.module-page .overflow-auto {
+  overflow-x: auto !important;
+  max-width: 100%;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #7e9bb4 #e7eef5;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #e7eef5;
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #8eabc2;
+  border: 2px solid #e7eef5;
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #1b3c53;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

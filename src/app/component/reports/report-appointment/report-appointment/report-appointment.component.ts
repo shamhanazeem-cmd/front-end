@@ -15,10 +15,17 @@ export class ReportAppointmentComponent {
   appointmentData: any[] = [];
   totalAppointments: number = 0;
   chart: any;
+  searchText = '';
+  statusFilter = '';
 
   constructor(
     private appointmentService: AppointmentService
   ) { }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
+  }
 
   ngOnInit() {
     this.loadAppointmentData();

@@ -208,9 +208,32 @@ img{
   background: #132b4b; /* dark blue */
 }
 
+.sidebar-nav .offcanvas-body {
+  scrollbar-width: thin;
+  scrollbar-color: #5f86ab transparent;
+}
+
+.sidebar-nav .offcanvas-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar-nav .offcanvas-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav .offcanvas-body::-webkit-scrollbar-thumb {
+  background: #3f6488;
+  border-radius: 8px;
+  border: 2px solid #132b4b;
+}
+
+.sidebar-nav .offcanvas-body::-webkit-scrollbar-thumb:hover {
+  background: #7eb6e6;
+}
+
 .sidebar-nav .nav-link {
   color: #cbd5e1;
-  font-size: 14px;
+  font-size: 13px;
   padding: 10px 20px;
   transition: all 0.3s ease;
   border-radius: 8px;

@@ -172,7 +172,7 @@ export class DoctorComponent implements OnInit {
         next: (res) => {
           this.loadDoctors();
           console.log('Update success:', res);
-          this.resetForm();
+          this.closeForm();
         },
         error: err => console.error('Update failed:', err.status, err.error)
       });
@@ -180,7 +180,7 @@ export class DoctorComponent implements OnInit {
       this.doctorService.createDoctor(formData, 'Add').subscribe({
         next: () => {
           this.loadDoctors();
-          this.resetForm();
+          this.closeForm();
         },
         error: err => console.error(err)
       });
@@ -212,6 +212,7 @@ console.log('docdatalist',this.doctor)
         console.log('dataForm',this.doctorForm);
 
         this.isEdit = true;
+        this.showForm = true;
         this.editingDoctorId = this.doctor.id;
       },
       error: (error) => console.error('Error loading doctor by ID:', error)
@@ -228,6 +229,25 @@ console.log('docdatalist',this.doctor)
         error: (error) => console.error('Error deleting doctor:', error)
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

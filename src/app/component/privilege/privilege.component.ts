@@ -29,6 +29,9 @@ export class PrivilegeComponent {
   isEditRole:boolean=true;
   isEditModule:boolean=true;
   isEditPrivilege:boolean=true;
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
   privilegeObj:PrivilegeRepresentation = {};
 
   constructor(
@@ -120,6 +123,7 @@ onChangeDelete(E:any){
 GetPrivilegeById(ID:any){
 
   this.isEditPrivilege = true;
+  this.showForm = true;
 
   this.addToggle=document.getElementById('addID') as HTMLInputElement;
   this.deleToggle=document.getElementById('deleteId') as HTMLInputElement;
@@ -180,6 +184,34 @@ GetPrivilegeById(ID:any){
 
 DeleteById(E:any){}
 
+openCreate(): void {
+  this.isEditPrivilege = false;
+  this.isEditRole = false;
+  this.isEditModule = false;
+  this.isEnabled = false;
+  this.roleValue = undefined;
+  this.moduleValue = undefined;
+  this.privilegeObj = {};
+  const add = document.getElementById('addID') as HTMLInputElement | null;
+  const del = document.getElementById('deleteId') as HTMLInputElement | null;
+  const sel = document.getElementById('selectId') as HTMLInputElement | null;
+  const upd = document.getElementById('updateId') as HTMLInputElement | null;
+  if (add) { add.checked = false; }
+  if (del) { del.checked = false; }
+  if (sel) { sel.checked = false; }
+  if (upd) { upd.checked = false; }
+  this.showForm = true;
+}
+
+closeForm(): void {
+  this.showForm = false;
+}
+
+clearFilters(): void {
+  this.searchText = '';
+  this.statusFilter = '';
+}
+
 SavePrivilege(){
     
     this.type = this.isEditPrivilege==false?'Add':'Update';
@@ -195,7 +227,8 @@ SavePrivilege(){
           this.privilageService.createPrivilege(this.privilegeObj,this.type)
           .subscribe({
             next:(result):void=>{
-              this.getAllPrivilege(); 
+              this.getAllPrivilege();
+              this.showForm = false; 
               console.log(result);
                
             }
@@ -209,7 +242,8 @@ SavePrivilege(){
       this.privilageService.createPrivilege(this.privilegeObj,this.type)
           .subscribe({
             next:(result):void=>{
-              this.getAllPrivilege();  
+              this.getAllPrivilege();
+              this.showForm = false;  
             }
           });
       swal("Sucessfull!", "Privilage has been updated!", "success");

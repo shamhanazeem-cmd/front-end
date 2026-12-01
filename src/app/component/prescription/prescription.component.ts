@@ -191,7 +191,7 @@ export class PrescriptionComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadPrescriptions();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -201,7 +201,7 @@ export class PrescriptionComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadPrescriptions();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -230,6 +230,7 @@ export class PrescriptionComponent implements OnInit {
         });
 
         this.isEdit = true;
+        this.showForm = true;
         this.editingPrescriptionId =pres.id;
       },
       error: (err) => console.error('Error loading prescription:', err)
@@ -244,6 +245,25 @@ export class PrescriptionComponent implements OnInit {
         error: (err) => console.error(err)
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

@@ -154,7 +154,7 @@ export class RfqComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadRFQs();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -164,7 +164,7 @@ export class RfqComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadRFQs();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -189,6 +189,7 @@ export class RfqComponent implements OnInit {
         }
 
         this.isEditRFQ = true;
+        this.showForm = true;
         this.editingRFQId = id;
       }
     });
@@ -206,6 +207,25 @@ export class RfqComponent implements OnInit {
         }
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

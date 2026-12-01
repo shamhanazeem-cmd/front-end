@@ -12,8 +12,15 @@ export class ReportPatientComponent {
   patientData: any[] = [];
   totalPatients: number = 0;
   chart: any;
+  searchText = '';
+  statusFilter = '';
 
   constructor(private patientService: PatientService) { }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
+  }
 
   ngOnInit() {
     this.loadPatientData();

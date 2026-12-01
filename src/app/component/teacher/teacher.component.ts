@@ -147,7 +147,7 @@ export class TeacherComponent implements OnInit {
         next: (response) => {
           console.log('Teacher updated:', response);
           this.loadTeachers(); // Reload current page
-          this.resetForm();
+          this.closeForm();
         },
         error: (error) => {
           console.error('Error updating teacher:', error);
@@ -159,7 +159,7 @@ export class TeacherComponent implements OnInit {
       //   next: (response) => {
       //     console.log('Teacher created:', response);
       //     this.loadTeachers(0, this.pageSize); // Go to first page to see new teacher
-      //     this.resetForm();
+      //     this.closeForm();
       //   },
       //   error: (error) => {
       //     console.error('Error creating teacher:', error);
@@ -179,6 +179,7 @@ export class TeacherComponent implements OnInit {
           qualification: teacher.data.qualification?.id
         });
         this.isEditTeacher = true;
+        this.showForm = true;
         this.editingTeacherId = id;
       },
       error: (error) => {
@@ -199,6 +200,25 @@ export class TeacherComponent implements OnInit {
         }
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

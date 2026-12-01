@@ -146,7 +146,7 @@ export class ScheduleComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadSchedules();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -156,7 +156,7 @@ export class ScheduleComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadSchedules();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -186,6 +186,7 @@ export class ScheduleComponent implements OnInit {
         });
 
         this.isEdit = true;
+        this.showForm = true;
         this.editingScheduleId = schedule.id;
       },
       error: (error) => console.error('Error loading schedule by ID:', error)
@@ -202,6 +203,25 @@ export class ScheduleComponent implements OnInit {
         error: (error) => console.error('Error deleting schedule:', error)
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

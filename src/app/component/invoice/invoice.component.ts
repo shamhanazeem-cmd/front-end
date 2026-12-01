@@ -164,7 +164,7 @@ export class InvoiceComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadInvoices();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -174,7 +174,7 @@ export class InvoiceComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadInvoices();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -205,6 +205,7 @@ export class InvoiceComponent implements OnInit {
         });
 
         this.isEdit = true;
+        this.showForm = true;
         this.editingInvoiceId = invoice.id;
 
       },
@@ -229,6 +230,25 @@ export class InvoiceComponent implements OnInit {
   }
 
   // Reset
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
+  }
+
   resetForm() {
 
     this.invoiceForm.reset({

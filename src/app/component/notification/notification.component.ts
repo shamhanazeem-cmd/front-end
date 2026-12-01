@@ -156,7 +156,7 @@ export class NotificationComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadNotifications();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -166,7 +166,7 @@ export class NotificationComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadNotifications();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -191,6 +191,7 @@ export class NotificationComponent implements OnInit {
         });
 
         this.isEdit = true;
+        this.showForm = true;
         this.editingNotificationId = ntf.id;
       },
       error: (err) => console.error(err)
@@ -207,6 +208,25 @@ export class NotificationComponent implements OnInit {
         error: (error) => console.error('Error deleting:', error)
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

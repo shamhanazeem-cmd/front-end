@@ -27,6 +27,9 @@ export class CourseComponent {
   moduleId:string;
   courses: Array<any> = [];
   isEditCourse:boolean=false;
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
   roleNameForPrivilege:Array<any>=[];
   courseObj:CourseRepresentation = {};
 
@@ -92,7 +95,10 @@ SaveCourse():void{
           this.courseService.createCourse(this.courseObj,this.type)
           .subscribe({
             next:(result):void=>{
-              this.GetAllCourses();  
+              this.GetAllCourses();
+              this.showForm = false;
+              this.isEditCourse = false;
+              this.courseObj = {};
             }
           });
           swal("Sucessfull!", "Course has been Adedd!", "success");
@@ -105,7 +111,10 @@ SaveCourse():void{
       this.courseService.createCourse(this.courseObj,this.type)
           .subscribe({
             next:(result):void=>{
-              this.GetAllCourses();  
+              this.GetAllCourses();
+              this.showForm = false;
+              this.isEditCourse = false;
+              this.courseObj = {};
             }
           });
       swal("Sucessfull!", "Course has been updated!", "success");
@@ -118,6 +127,7 @@ GetCourseById(ID:any){
   this.courseService.GetCourseById(ID).subscribe(allData=>{ 
     this.courseObj = allData.data.dataList[0];
     this.isEditCourse = true;
+    this.showForm = true;
   })
 }
 
@@ -142,6 +152,21 @@ GetAllCourses(){
   this.courseService.GetAllCourses().subscribe(allData=>{
     this.courses = allData.data.dataList; 
   });
+}
+
+openCreate(): void {
+  this.isEditCourse = false;
+  this.courseObj = {};
+  this.showForm = true;
+}
+
+closeForm(): void {
+  this.showForm = false;
+}
+
+clearFilters(): void {
+  this.searchText = '';
+  this.statusFilter = '';
 }
 
 }

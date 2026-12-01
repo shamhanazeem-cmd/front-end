@@ -29,17 +29,19 @@
 
 /* Table Styling - Less Compact */
 .medic-table thead th {
-  background-color: transparent;
-  border-bottom: 2px solid #f1f4f8;
-  padding: 15px 10px;
-  letter-spacing: 0.05em;
+  background-color: #1b3c53;
+  color: #fff;
+  border-bottom: 2px solid #1b3c53;
+  padding: 8px 10px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 11px;
 }
 
 .medic-table tbody tr td {
-  padding: 20px 10px;
-  border-bottom: 1px solid #f8f9fa;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e6eef5;
+  font-size: 12.5px;
 }
 
 /* Timeline Feature */

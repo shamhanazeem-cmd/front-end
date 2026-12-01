@@ -1,15 +1,31 @@
 
-    <main class="mt-5 pt-3">
+    <main class="module-page">
       <div class="container-fluid">
 
-        <div class="row">
-          <div class="col-md-12 fw-bold fs-3">
-            STUDENT REGISTRATION
+        <div class="module-toolbar">
+          <div>
+            <h1>Student Registration</h1>
+            <p class="module-count">{{ (students | recordFilter:searchText:statusFilter).length }} records</p>
           </div>
+          <button type="button" class="btn-plus" (click)="openCreate()" title="Add student">
+            <i class="bi bi-plus-lg"></i>
+          </button>
+        </div>
+        <div class="filter-bar">
+          <label class="filter-search">
+            <i class="bi bi-search"></i>
+            <input type="search" [(ngModel)]="searchText" placeholder="Search student" />
+          </label>
+          <select class="filter-select" [(ngModel)]="statusFilter">
+            <option value="">All statuses</option>
+            <option *ngFor="let status of allStatus" [value]="status.name">{{ status.name }}</option>
+          </select>
+          <button type="button" class="btn-filter-clear" (click)="clearFilters()">Clear</button>
         </div>
 
-        <div class="row">
-          <div class="col-lg-12 mb-3">
+        <div class="form-modal-host" [class.open]="showForm" (click)="closeForm()">
+          <div class="form-modal-panel" (click)="$event.stopPropagation()">
+            <button type="button" class="form-modal-close" (click)="closeForm()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
             <div class="card text-dark mb-3 h-100">
               <div class="card-header bg-info fw-bold">Student Form</div>
               <div class="card-body">
@@ -60,10 +76,6 @@
             <div class="card text-dark  mb-3 h-100">
               <div class="card-header bg-info fw-bold">Student Table</div>
               <div class="card-body overflow-auto">
-                <div class="input-group my-3 ">
-                  <input type="text" class="form-control" placeholder="Serach Student" aria-label="Search" aria-describedby="button-addon2">
-                  <button class="btn btn-info" type="button" id="button-addon2"><i class="bi bi-search"></i></button>
-                </div>
                 <table class="table table-striped table-bordered table-wrapper">
                   <thead>
                     <tr>
@@ -76,7 +88,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr *ngFor="let studentObj of students">
+                    <tr *ngFor="let studentObj of students | recordFilter:searchText:statusFilter">
                       <td>{{studentObj.id}}</td>
                       <td>{{studentObj.studentName}}</td>
                       <td>{{studentObj.studentAge}}</td>

@@ -1,13 +1,25 @@
-<main class="mt-5 pt-3">
+<main class="module-page">
     <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-12 fw-bold fs-3">
-                Schedule Details
+        <div class="module-toolbar">
+            <div>
+                <h1>Schedule Details</h1>
+                <p class="module-count">{{ (schedules | recordFilter:searchText:statusFilter).length }} records</p>
             </div>
+            <button type="button" class="btn-plus" (click)="openCreate()" title="Add schedule">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+        </div>
+        <div class="filter-bar">
+            <label class="filter-search">
+                <i class="bi bi-search"></i>
+                <input type="search" [(ngModel)]="searchText" placeholder="Search schedule or doctor" />
+            </label>
+            <button type="button" class="btn-filter-clear" (click)="clearFilters()">Clear</button>
         </div>
 
-        <div class="row">
-            <div class="col-lg-12 mb-3">
+        <div class="form-modal-host" [class.open]="showForm" (click)="closeForm()">
+            <div class="form-modal-panel" (click)="$event.stopPropagation()">
+                <button type="button" class="form-modal-close" (click)="closeForm()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
                 <div class="card text-dark mb-3 h-100">
                     <div class="card-header bg-info fw-bold">Schedule Form</div>
                     <div class="card-body">
@@ -122,7 +134,7 @@
                                     {{ isEdit ? "Update" : "Submit" }}
                                 </button>
 
-                                <button type="button" class="btn btn-secondary" (click)="resetForm()" *ngIf="isEdit">
+                                <button type="button" class="btn btn-secondary" (click)="closeForm()" *ngIf="isEdit">
                                     Cancel
                                 </button>
                             </div>
@@ -180,7 +192,7 @@
                             </thead>
 
                             <tbody>
-                                <tr *ngFor="let s of schedules">
+                                <tr *ngFor="let s of schedules | recordFilter:searchText:statusFilter">
                                     <td>{{ s.id }}</td>
                                     <td>{{ s.dayOfWeek }}</td>
                                     <td>{{ s.startTime }}</td>

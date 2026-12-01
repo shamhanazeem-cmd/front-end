@@ -158,7 +158,7 @@ export class PaymentComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadPayments();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -168,7 +168,7 @@ export class PaymentComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadPayments();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -198,6 +198,7 @@ export class PaymentComponent implements OnInit {
         });
 
         this.isEditPayment = true;
+        this.showForm = true;
         this.editingPaymentId = pay.id;
       },
       error: (err) => console.error(err)
@@ -213,6 +214,25 @@ export class PaymentComponent implements OnInit {
         error: (error) => console.error(error)
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

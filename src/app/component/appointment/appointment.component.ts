@@ -207,7 +207,7 @@ export class AppointmentComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadAppointments();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -217,7 +217,7 @@ export class AppointmentComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadAppointments();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -246,6 +246,7 @@ export class AppointmentComponent implements OnInit {
         });
 
         this.isEdit = true;
+        this.showForm = true;
         this.editingAppointmentId = appointment.id;
       },
       error: (error) => {
@@ -266,6 +267,25 @@ export class AppointmentComponent implements OnInit {
         }
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

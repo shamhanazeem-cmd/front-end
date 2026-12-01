@@ -134,7 +134,7 @@ export class MedicalHistoryComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadMedicalHistories();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -144,7 +144,7 @@ export class MedicalHistoryComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadMedicalHistories();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -172,6 +172,7 @@ export class MedicalHistoryComponent implements OnInit {
           status: mh.status?.id || mh.status
         });
         this.isEdit = true;
+        this.showForm = true;
         this.editingMedicalHistoryId = mh.id;
       },
       error: (error) => console.error('Error loading by ID:', error)
@@ -188,6 +189,25 @@ export class MedicalHistoryComponent implements OnInit {
         error: (error) => console.error('Error deleting:', error)
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {

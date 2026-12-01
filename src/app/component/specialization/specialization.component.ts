@@ -79,7 +79,7 @@ export class SpecializationComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadSpecializations();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -89,7 +89,7 @@ export class SpecializationComponent implements OnInit {
         .subscribe({
           next: () => {
             this.loadSpecializations();
-            this.resetForm();
+            this.closeForm();
           },
           error: err => console.error(err)
         });
@@ -111,6 +111,7 @@ export class SpecializationComponent implements OnInit {
           modifyDate: specialization.data.modifyDate
         });
         this.isEdit = true;
+        this.showForm = true;
         this.editingSpecializationId = id;
       },
       error: (error) => {
@@ -131,6 +132,25 @@ export class SpecializationComponent implements OnInit {
         }
       });
     }
+  }
+
+  showForm = false;
+  searchText = '';
+  statusFilter = '';
+
+  openCreate(): void {
+    this.resetForm();
+    this.showForm = true;
+  }
+
+  closeForm(): void {
+    this.resetForm();
+    this.showForm = false;
+  }
+
+  clearFilters(): void {
+    this.searchText = '';
+    this.statusFilter = '';
   }
 
   resetForm() {
